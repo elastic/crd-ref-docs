@@ -17,12 +17,18 @@
 package renderer
 
 import (
+	"bytes"
 	"fmt"
 	"io/fs"
 	"os"
 	"slices"
 	"strings"
 	"text/template"
+
+	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/extension"
+	"github.com/yuin/goldmark/parser"
+	"github.com/yuin/goldmark/renderer/html"
 
 	"github.com/Masterminds/sprig/v3"
 	"github.com/elastic/crd-ref-docs/config"
@@ -78,7 +84,9 @@ func (m *MarkdownRenderer) ToFuncMap() template.FuncMap {
 		"ShouldRenderType":   m.ShouldRenderType,
 		"TypeID":             m.TypeID,
 		"RenderFieldDoc":     m.RenderFieldDoc,
+		"RenderFieldHTML":    m.RenderFieldHTML,
 		"RenderDefault":      m.RenderDefault,
+		"RenderValidation":   m.RenderValidation,
 		"TemplateValue":      m.TemplateValue,
 	}
 }
@@ -186,9 +194,74 @@ func (m *MarkdownRenderer) RenderFieldDoc(text string) string {
 	return strings.ReplaceAll(out, "<br /><br />", "<br />")
 }
 
+// RenderFieldHTML renders a field whose docs are written in Markdown themselves
+// as a single line of formatted HTML, that can be included in a Markdown table.
+func (m *MarkdownRenderer) RenderFieldHTML(text string) string {
+	out := m.RewriteLinks(text)
+
+	md := goldmark.New(
+		goldmark.WithExtensions(extension.GFM),
+		goldmark.WithParserOptions(
+			parser.WithAutoHeadingID(),
+		),
+		goldmark.WithRendererOptions(
+			html.WithXHTML(),
+		),
+	)
+
+	var buf bytes.Buffer
+	docstringBytes := []byte(text)
+
+	if err := md.Convert(docstringBytes, &buf); err != nil {
+		panic(err)
+	}
+
+	out = buf.String()
+
+	// Escape the pipe character, which has special meaning for Markdown as a way to format tables
+	// so that including | in a comment does not result in wonky tables.
+	out = strings.ReplaceAll(out, "|", "\\|")
+
+	// Escape the curly bracket character.
+	out = strings.ReplaceAll(out, "{", "\\{")
+	out = strings.ReplaceAll(out, "}", "\\}")
+
+	// Replace any newlines that are left with spaces.
+	out = strings.ReplaceAll(out, "\n", " ")
+	// and remove double newline generated for empty lines
+	// empty line is still rendered in the table, without removing the duplicate
+	// newline it would be rendered as two empty lines
+	return strings.ReplaceAll(out, "<br /><br />", "<br />")
+}
+
 func (m *MarkdownRenderer) RenderDefault(text string) string {
-	return strings.NewReplacer(
-		"{", "\\{",
-		"}", "\\}",
-	).Replace(text)
+	out := text
+
+	if strings.Contains(out, "{") ||
+		strings.Contains(out, "[") {
+		out = fmt.Sprintf("`%s`", out)
+	}
+
+	return out
+}
+
+// RenderValidation renders validation with special handling
+// for Required and Optional validations.
+func (m *MarkdownRenderer) RenderValidation(text string) string {
+	out := text
+
+	if strings.HasPrefix(out, "Optional") {
+		return "_Optional_"
+	}
+
+	if strings.HasPrefix(out, "Required") {
+		return "_Required_"
+	}
+
+	out = strings.ReplaceAll(out, "|", "\\|")
+	// Escape the curly bracket character.
+	out = strings.ReplaceAll(out, "{", "\\{")
+	out = strings.ReplaceAll(out, "}", "\\}")
+
+	return out
 }
