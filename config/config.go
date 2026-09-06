@@ -100,6 +100,7 @@ type Flags struct {
 	OutputMode        string
 	MaxDepth          int
 	TemplateKeyValues KeyValueFlags
+	BuildTags         []string
 }
 
 func Load(flags Flags) (*Config, error) {
