@@ -567,6 +567,8 @@ func parseMarkers(markers markers.MarkerValues) (string, []string) {
 			// E.g. "XValidation: {self.page < 200 Please start a new book.}"
 			case "XValidation":
 				continue
+			case "Required", "Optional":
+				value = "True"
 			}
 			validation = append(validation, fmt.Sprintf("%s: %v", name, value))
 		}
@@ -581,12 +583,12 @@ func parseMarkers(markers markers.MarkerValues) (string, []string) {
 		// Handle standalone +required and +k8s:required marker
 		// This is equivalent to +kubebuilder:validation:Required
 		if name == "required" || name == "k8s:required" {
-			validation = append(validation, "Required: {}")
+			validation = append(validation, "Required: True")
 		}
 		// Handle standalone +optional and +k8s:optional marker
 		// This is equivalent to +kubebuilder:validation:Optional
 		if name == "optional" || name == "k8s:optional" {
-			validation = append(validation, "Optional: {}")
+			validation = append(validation, "Optional: True")
 		}
 	}
 
