@@ -65,6 +65,7 @@ AliasEmbedded embeds a Go type alias inline.
 |===
 | Field | Description | Default | Validation
 | *`id`* __string__ | ID identifies the target. + |  | 
+| *`detail`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statusdetail[$$StatusDetail$$]__ | Detail holds additional status detail. + |  | 
 |===
 
 
@@ -86,6 +87,7 @@ AliasedStatus is a Go type alias for StatusTarget.
 |===
 | Field | Description | Default | Validation
 | *`id`* __string__ | ID identifies the target. + |  | 
+| *`detail`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statusdetail[$$StatusDetail$$]__ | Detail holds additional status detail. + |  | 
 |===
 
 
@@ -343,6 +345,7 @@ PointerEmbedded embeds a configuration through a pointer.
 |===
 | Field | Description | Default | Validation
 | *`mode`* __string__ | Mode selects the configuration mode. + |  | 
+| *`detail`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembeddeddetail[$$PointerEmbeddedDetail$$]__ | Detail holds additional configuration. + |  | 
 |===
 
 
@@ -364,6 +367,29 @@ PointerEmbeddedConfig configures a pointer-embedded inline type.
 |===
 | Field | Description | Default | Validation
 | *`mode`* __string__ | Mode selects the configuration mode. + |  | 
+| *`detail`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembeddeddetail[$$PointerEmbeddedDetail$$]__ | Detail holds additional configuration. + |  | 
+|===
+
+
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembeddeddetail"]
+==== PointerEmbeddedDetail
+
+
+
+PointerEmbeddedDetail holds additional configuration for PointerEmbeddedConfig.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembedded[$$PointerEmbedded$$]
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembeddedconfig[$$PointerEmbeddedConfig$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`value`* __string__ | Value is the detail value. + |  | 
 |===
 
 
@@ -404,6 +430,28 @@ Rating is the rating provided by a guest.
 
 
 
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statusdetail"]
+==== StatusDetail
+
+
+
+StatusDetail holds additional status detail.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasembedded[$$AliasEmbedded$$]
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statustarget[$$StatusTarget$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`value`* __string__ | Value is the detail value. + |  | 
+|===
+
+
 [id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statustarget"]
 ==== StatusTarget
 
@@ -423,6 +471,7 @@ StatusTarget holds the fields of the aliased status.
 |===
 | Field | Description | Default | Validation
 | *`id`* __string__ | ID identifies the target. + |  | 
+| *`detail`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statusdetail[$$StatusDetail$$]__ | Detail holds additional status detail. + |  | 
 |===
 
 

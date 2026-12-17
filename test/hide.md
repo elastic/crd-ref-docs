@@ -55,6 +55,7 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `id` _string_ | ID identifies the target. |  |  |
+| `detail` _[StatusDetail](#statusdetail)_ | Detail holds additional status detail. |  |  |
 
 
 #### AliasedStatus
@@ -71,6 +72,7 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `id` _string_ | ID identifies the target. |  |  |
+| `detail` _[StatusDetail](#statusdetail)_ | Detail holds additional status detail. |  |  |
 
 
 #### Embedded
@@ -260,6 +262,7 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `mode` _string_ | Mode selects the configuration mode. |  |  |
+| `detail` _[PointerEmbeddedDetail](#pointerembeddeddetail)_ | Detail holds additional configuration. |  |  |
 
 
 #### PointerEmbeddedConfig
@@ -276,6 +279,24 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `mode` _string_ | Mode selects the configuration mode. |  |  |
+| `detail` _[PointerEmbeddedDetail](#pointerembeddeddetail)_ | Detail holds additional configuration. |  |  |
+
+
+#### PointerEmbeddedDetail
+
+
+
+PointerEmbeddedDetail holds additional configuration for PointerEmbeddedConfig.
+
+
+
+_Appears in:_
+- [PointerEmbedded](#pointerembedded)
+- [PointerEmbeddedConfig](#pointerembeddedconfig)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `value` _string_ | Value is the detail value. |  |  |
 
 
 #### PositiveInt
@@ -309,6 +330,23 @@ _Appears in:_
 
 
 
+#### StatusDetail
+
+
+
+StatusDetail holds additional status detail.
+
+
+
+_Appears in:_
+- [AliasEmbedded](#aliasembedded)
+- [StatusTarget](#statustarget)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `value` _string_ | Value is the detail value. |  |  |
+
+
 #### StatusTarget
 
 
@@ -324,6 +362,7 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `id` _string_ | ID identifies the target. |  |  |
+| `detail` _[StatusDetail](#statusdetail)_ | Detail holds additional status detail. |  |  |
 
 
 #### Underlying
