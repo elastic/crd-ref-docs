@@ -41,6 +41,40 @@ Package v1 contains API Schema definitions for the webapp v1 API group. See [New
 
 
 
+#### AliasEmbedded
+
+
+
+AliasEmbedded embeds a Go type alias inline.
+
+
+
+_Appears in:_
+- [GuestbookSpec](#guestbookspec)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `id` _string_ | ID identifies the target. |  |  |
+| `detail` _[StatusDetail](#statusdetail)_ | Detail holds additional status detail. |  |  |
+
+
+#### AliasedStatus
+
+_Underlying type:_ _[StatusTarget](#statustarget)_
+
+AliasedStatus is a Go type alias for StatusTarget.
+
+
+
+_Appears in:_
+- [AliasEmbedded](#aliasembedded)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `id` _string_ | ID identifies the target. |  |  |
+| `detail` _[StatusDetail](#statusdetail)_ | Detail holds additional status detail. |  |  |
+
+
 #### Embedded
 
 
@@ -191,6 +225,8 @@ _Appears in:_
 | `str` _[CommonString](#commonstring)_ |  |  |  |
 | `enum` _[MyEnum](#myenum)_ | Enumeration is an example of an aliased enumeration type |  | Enum: [MyFirstValue MySecondValue] <br /> |
 | `digest` _string_ | Digest is the content-addressable identifier of the guestbook |  | Pattern: `^sha256:[a-fA-F0-9]\{64\}$` <br /> |
+| `pointerEmbedded` _[PointerEmbedded](#pointerembedded)_ | PointerEmbedded embeds a pointer config inline |  |  |
+| `aliasEmbedded` _[AliasEmbedded](#aliasembedded)_ | AliasEmbedded embeds an alias inline |  |  |
 
 
 
@@ -210,6 +246,57 @@ _Appears in:_
 | Field | Description |
 | `MyFirstValue` | MyFirstValue is an interesting value to use<br /> |
 | `MySecondValue` | MySecondValue is what you use when you can't use MyFirstValue<br /> |
+
+
+#### PointerEmbedded
+
+
+
+PointerEmbedded embeds a configuration through a pointer.
+
+
+
+_Appears in:_
+- [GuestbookSpec](#guestbookspec)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `mode` _string_ | Mode selects the configuration mode. |  |  |
+| `detail` _[PointerEmbeddedDetail](#pointerembeddeddetail)_ | Detail holds additional configuration. |  |  |
+
+
+#### PointerEmbeddedConfig
+
+
+
+PointerEmbeddedConfig configures a pointer-embedded inline type.
+
+
+
+_Appears in:_
+- [PointerEmbedded](#pointerembedded)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `mode` _string_ | Mode selects the configuration mode. |  |  |
+| `detail` _[PointerEmbeddedDetail](#pointerembeddeddetail)_ | Detail holds additional configuration. |  |  |
+
+
+#### PointerEmbeddedDetail
+
+
+
+PointerEmbeddedDetail holds additional configuration for PointerEmbeddedConfig.
+
+
+
+_Appears in:_
+- [PointerEmbedded](#pointerembedded)
+- [PointerEmbeddedConfig](#pointerembeddedconfig)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `value` _string_ | Value is the detail value. |  |  |
 
 
 #### PositiveInt
@@ -241,6 +328,41 @@ _Appears in:_
 
 
 
+
+
+#### StatusDetail
+
+
+
+StatusDetail holds additional status detail.
+
+
+
+_Appears in:_
+- [AliasEmbedded](#aliasembedded)
+- [StatusTarget](#statustarget)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `value` _string_ | Value is the detail value. |  |  |
+
+
+#### StatusTarget
+
+
+
+StatusTarget holds the fields of the aliased status.
+
+
+
+_Appears in:_
+- [AliasEmbedded](#aliasembedded)
+- [AliasedStatus](#aliasedstatus)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `id` _string_ | ID identifies the target. |  |  |
+| `detail` _[StatusDetail](#statusdetail)_ | Detail holds additional status detail. |  |  |
 
 
 #### Underlying

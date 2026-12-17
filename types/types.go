@@ -311,9 +311,10 @@ func (f *Field) propagateMarkers() {
 
 // inlineType replaces field at index i with the fields of inlined type.
 func (fields *Fields) inlineType(i int, inlined *Type) {
-	new := make([]*Field, 0, len(*fields)+len(inlined.Fields)-1)
+	members := inlined.Members()
+	new := make([]*Field, 0, len(*fields)+len(members)-1)
 	new = append(new, (*fields)[:i]...)
-	new = append(new, inlined.Fields...)
+	new = append(new, members...)
 	*fields = append(new, (*fields)[i+1:]...)
 }
 
