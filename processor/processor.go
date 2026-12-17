@@ -313,6 +313,23 @@ func (p *processor) processType(pkg *loader.Package, parentType *types.Type, t g
 		typeDef.Kind = types.UnknownKind
 		zap.S().Warnw("Failed to determine AST type", "package", pkg.PkgPath, "type", t.String())
 
+	case *gotypes.Alias:
+		// Import the type's package if not within current package
+		if typeDef.Package != pkg.PkgPath {
+			imports := pkg.Imports()
+			importPkg, ok := imports[typeDef.Package]
+			if !ok {
+				zap.S().Warnw("Imported type cannot be found", "name", typeDef.Name, "package", typeDef.Package)
+				return typeDef
+			}
+			p.parser.NeedPackage(importPkg)
+			pkg = importPkg
+		}
+
+		typeDef.Kind = types.AliasKind
+		typeDef.UnderlyingType = p.processType(pkg, typeDef, t.Rhs(), depth+1)
+		p.addReference(typeDef, typeDef.UnderlyingType)
+
 	case *gotypes.Named:
 		// Import the type's package if not within current package
 		if typeDef.Package != pkg.PkgPath {

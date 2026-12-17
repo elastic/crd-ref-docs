@@ -106,6 +106,10 @@ type GuestbookSpec struct {
 	// Digest is the content-addressable identifier of the guestbook
 	// +kubebuilder:validation:Pattern=`^sha256:[a-fA-F0-9]{64}$`
 	Digest string `json:"digest,omitempty"`
+	// PointerEmbedded embeds a pointer config inline
+	PointerEmbedded PointerEmbedded `json:"pointerEmbedded,omitempty"`
+	// AliasEmbedded embeds an alias inline
+	AliasEmbedded AliasEmbedded `json:"aliasEmbedded,omitempty"`
 }
 
 // +kubebuilder:validation:Enum=MyFirstValue;MySecondValue

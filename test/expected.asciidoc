@@ -47,6 +47,48 @@ Package v1 contains API Schema definitions for the webapp v1 API group. See http
 
 
 
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasembedded"]
+==== AliasEmbedded
+
+
+
+AliasEmbedded embeds a Go type alias inline.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-guestbookspec[$$GuestbookSpec$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`id`* __string__ | ID identifies the target. + |  | 
+|===
+
+
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasedstatus"]
+==== AliasedStatus
+
+_Underlying type:_ _xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statustarget[$$StatusTarget$$]_
+
+AliasedStatus is a Go type alias for StatusTarget.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasembedded[$$AliasEmbedded$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`id`* __string__ | ID identifies the target. + |  | 
+|===
+
+
 [id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-embedded"]
 ==== Embedded
 
@@ -259,6 +301,8 @@ UniqueItems: true +
 
 | *`digest`* __string__ | Digest is the content-addressable identifier of the guestbook + |  | Pattern: `^sha256:[a-fA-F0-9]\{64}$` +
 
+| *`pointerEmbedded`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembedded[$$PointerEmbedded$$]__ | PointerEmbedded embeds a pointer config inline + |  | 
+| *`aliasEmbedded`* __xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasembedded[$$AliasEmbedded$$]__ | AliasEmbedded embeds an alias inline + |  | 
 |===
 
 
@@ -279,6 +323,48 @@ _Underlying type:_ _string_
 - xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-guestbookspec[$$GuestbookSpec$$]
 ****
 
+
+
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembedded"]
+==== PointerEmbedded
+
+
+
+PointerEmbedded embeds a configuration through a pointer.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-guestbookspec[$$GuestbookSpec$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`mode`* __string__ | Mode selects the configuration mode. + |  | 
+|===
+
+
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembeddedconfig"]
+==== PointerEmbeddedConfig
+
+
+
+PointerEmbeddedConfig configures a pointer-embedded inline type.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-pointerembedded[$$PointerEmbedded$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`mode`* __string__ | Mode selects the configuration mode. + |  | 
+|===
 
 
 [id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-positiveint"]
@@ -316,6 +402,28 @@ Rating is the rating provided by a guest.
 
 
 
+
+
+[id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-statustarget"]
+==== StatusTarget
+
+
+
+StatusTarget holds the fields of the aliased status.
+
+
+
+.Appears In:
+****
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasembedded[$$AliasEmbedded$$]
+- xref:{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-aliasedstatus[$$AliasedStatus$$]
+****
+
+[cols="20a,50a,15a,15a", options="header"]
+|===
+| Field | Description | Default | Validation
+| *`id`* __string__ | ID identifies the target. + |  | 
+|===
 
 
 [id="{anchor_prefix}-github-com-elastic-crd-ref-docs-api-v1-underlying"]
